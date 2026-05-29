@@ -1,0 +1,25 @@
+# Centralized Configurations shared by all Microservices (User, Leave, Gateway)
+
+# Database Connection (PostgreSQL)
+spring.datasource.url=jdbc:postgresql://${DB_HOST:localhost}:5432/lms
+spring.datasource.username=${DB_USER:postgres}
+spring.datasource.password=${DB_PASSWORD:YOUR_DATABASE_PASSWORD}
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+
+# Eureka Discovery Configuration
+eureka.client.service-url.defaultZone=${EUREKA_DEFAULT_ZONE:http://localhost:8761/eureka/}
+eureka.client.register-with-eureka=true
+eureka.client.fetch-registry=true
+eureka.instance.prefer-ip-address=true
+
+# Security JWT Secret
+jwt.secret=${JWT_SECRET:YOUR_JWT_SECRET_KEY}
+
+# Email SMTP Setup (Gmail)
+spring.mail.host=smtp.gmail.com
+spring.mail.port=587
+spring.mail.username=${MAIL_USERNAME:your-email@gmail.com}
+spring.mail.password=${MAIL_PASSWORD:your-smtp-app-password}
+spring.mail.properties.mail.smtp.auth=true
+spring.mail.properties.mail.smtp.starttls.enable=true
